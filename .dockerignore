@@ -1,0 +1,8 @@
+*
+!app/
+!engine/
+!requirements.txt
+**/__pycache__/
+**/*.db*
+**/*.pem
+**/*.key

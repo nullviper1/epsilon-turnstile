@@ -1,0 +1,13 @@
+services:
+  gateway:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    environment:
+      SENTINEL_BOOTSTRAP_ADMIN_KEY: ${SENTINEL_BOOTSTRAP_ADMIN_KEY:?set a random bootstrap key}
+    volumes: ["ledger:/data"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+volumes:
+  ledger: {}

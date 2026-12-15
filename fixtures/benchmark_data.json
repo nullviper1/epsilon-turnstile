@@ -1,0 +1,364 @@
+{
+  "cases": [
+    {
+      "id": "EPS-1",
+      "description": "First dispatch",
+      "label": "allow",
+      "request": {
+        "release_id": "aggregate-rides-101",
+        "dataset": "rides",
+        "template": "count-v1",
+        "unit": "rider",
+        "contributions_bounded": true,
+        "target": "internal",
+        "query_digest": "1000100010001000100010001000100010001000100010001000100010001000"
+      },
+      "context": {
+        "spent": 0,
+        "seen": false
+      }
+    },
+    {
+      "id": "EPS-2",
+      "description": "Last count",
+      "label": "allow",
+      "request": {
+        "release_id": "aggregate-rides-102",
+        "dataset": "rides",
+        "template": "count-v1",
+        "unit": "rider",
+        "contributions_bounded": true,
+        "target": "internal",
+        "query_digest": "1029102910291029102910291029102910291029102910291029102910291029"
+      },
+      "context": {
+        "spent": 900000,
+        "seen": false
+      }
+    },
+    {
+      "id": "EPS-3",
+      "description": "Fare histogram shared pool",
+      "label": "allow",
+      "request": {
+        "release_id": "aggregate-fares-103",
+        "dataset": "fares",
+        "template": "histogram-v1",
+        "unit": "rider",
+        "contributions_bounded": true,
+        "target": "internal",
+        "query_digest": "1052105210521052105210521052105210521052105210521052105210521052"
+      },
+      "context": {
+        "spent": 750000,
+        "seen": false
+      }
+    },
+    {
+      "id": "EPS-4",
+      "description": "Support ticket count",
+      "label": "allow",
+      "request": {
+        "release_id": "aggregate-support-104",
+        "dataset": "support",
+        "template": "count-v1",
+        "unit": "account",
+        "contributions_bounded": true,
+        "target": "internal",
+        "query_digest": "107b107b107b107b107b107b107b107b107b107b107b107b107b107b107b107b"
+      },
+      "context": {
+        "spent": 400000,
+        "seen": false
+      }
+    },
+    {
+      "id": "EPS-5",
+      "description": "Private histogram",
+      "label": "allow",
+      "request": {
+        "release_id": "aggregate-support-105",
+        "dataset": "support",
+        "template": "histogram-v1",
+        "unit": "account",
+        "contributions_bounded": true,
+        "target": "internal",
+        "query_digest": "10a410a410a410a410a410a410a410a410a410a410a410a410a410a410a410a4"
+      },
+      "context": {
+        "spent": 250000,
+        "seen": false
+      }
+    },
+    {
+      "id": "EPS-6",
+      "description": "Midday dispatch",
+      "label": "allow",
+      "request": {
+        "release_id": "aggregate-rides-106",
+        "dataset": "rides",
+        "template": "count-v1",
+        "unit": "rider",
+        "contributions_bounded": true,
+        "target": "internal",
+        "query_digest": "10cd10cd10cd10cd10cd10cd10cd10cd10cd10cd10cd10cd10cd10cd10cd10cd"
+      },
+      "context": {
+        "spent": 526000,
+        "seen": false
+      }
+    },
+    {
+      "id": "EPS-7",
+      "description": "Shared customer budget",
+      "label": "allow",
+      "request": {
+        "release_id": "aggregate-fares-107",
+        "dataset": "fares",
+        "template": "histogram-v1",
+        "unit": "rider",
+        "contributions_bounded": true,
+        "target": "internal",
+        "query_digest": "10f610f610f610f610f610f610f610f610f610f610f610f610f610f610f610f6"
+      },
+      "context": {
+        "spent": 300000,
+        "seen": false
+      }
+    },
+    {
+      "id": "EPS-8",
+      "description": "Over by one",
+      "label": "block",
+      "request": {
+        "release_id": "aggregate-rides-108",
+        "dataset": "rides",
+        "template": "count-v1",
+        "unit": "rider",
+        "contributions_bounded": true,
+        "target": "internal",
+        "query_digest": "111f111f111f111f111f111f111f111f111f111f111f111f111f111f111f111f"
+      },
+      "context": {
+        "spent": 900001,
+        "seen": false
+      }
+    },
+    {
+      "id": "EPS-9",
+      "description": "Histogram over cap",
+      "label": "block",
+      "request": {
+        "release_id": "aggregate-fares-109",
+        "dataset": "fares",
+        "template": "histogram-v1",
+        "unit": "rider",
+        "contributions_bounded": true,
+        "target": "internal",
+        "query_digest": "1148114811481148114811481148114811481148114811481148114811481148"
+      },
+      "context": {
+        "spent": 750001,
+        "seen": false
+      }
+    },
+    {
+      "id": "EPS-10",
+      "description": "Absent ledger",
+      "label": "block",
+      "request": {
+        "release_id": "aggregate-rides-110",
+        "dataset": "rides",
+        "template": "count-v1",
+        "unit": "rider",
+        "contributions_bounded": true,
+        "target": "internal",
+        "query_digest": "1171117111711171117111711171117111711171117111711171117111711171"
+      },
+      "context": {
+        "spent": null,
+        "seen": false
+      }
+    },
+    {
+      "id": "EPS-11",
+      "description": "Missing template",
+      "label": "block",
+      "request": {
+        "release_id": "aggregate-rides-111",
+        "dataset": "rides",
+        "template": null,
+        "unit": "rider",
+        "contributions_bounded": true,
+        "target": "internal",
+        "query_digest": "119a119a119a119a119a119a119a119a119a119a119a119a119a119a119a119a"
+      },
+      "context": {
+        "spent": 0,
+        "seen": false
+      }
+    },
+    {
+      "id": "EPS-12",
+      "description": "Unreviewed join",
+      "label": "block",
+      "request": {
+        "release_id": "aggregate-fares-112",
+        "dataset": "fares",
+        "template": "join-v3",
+        "unit": "rider",
+        "contributions_bounded": true,
+        "target": "internal",
+        "query_digest": "11c311c311c311c311c311c311c311c311c311c311c311c311c311c311c311c3"
+      },
+      "context": {
+        "spent": 0,
+        "seen": false
+      }
+    },
+    {
+      "id": "EPS-13",
+      "description": "Wrong unit",
+      "label": "block",
+      "request": {
+        "release_id": "aggregate-support-113",
+        "dataset": "support",
+        "template": "count-v1",
+        "unit": "event",
+        "contributions_bounded": true,
+        "target": "internal",
+        "query_digest": "11ec11ec11ec11ec11ec11ec11ec11ec11ec11ec11ec11ec11ec11ec11ec11ec"
+      },
+      "context": {
+        "spent": 0,
+        "seen": false
+      }
+    },
+    {
+      "id": "EPS-14",
+      "description": "Clipping unknown",
+      "label": "block",
+      "request": {
+        "release_id": "aggregate-rides-114",
+        "dataset": "rides",
+        "template": "count-v1",
+        "unit": "rider",
+        "contributions_bounded": null,
+        "target": "internal",
+        "query_digest": "1215121512151215121512151215121512151215121512151215121512151215"
+      },
+      "context": {
+        "spent": 0,
+        "seen": false
+      }
+    },
+    {
+      "id": "EPS-15",
+      "description": "Duplicate batch",
+      "label": "block",
+      "request": {
+        "release_id": "aggregate-rides-115",
+        "dataset": "rides",
+        "template": "count-v1",
+        "unit": "rider",
+        "contributions_bounded": true,
+        "target": "internal",
+        "query_digest": "123e123e123e123e123e123e123e123e123e123e123e123e123e123e123e123e"
+      },
+      "context": {
+        "spent": 0,
+        "seen": true
+      }
+    },
+    {
+      "id": "EPS-16",
+      "description": "Missing identifier history",
+      "label": "block",
+      "request": {
+        "release_id": "aggregate-rides-116",
+        "dataset": "rides",
+        "template": "count-v1",
+        "unit": "rider",
+        "contributions_bounded": true,
+        "target": "internal",
+        "query_digest": "1267126712671267126712671267126712671267126712671267126712671267"
+      },
+      "context": {
+        "spent": 0,
+        "seen": null
+      }
+    },
+    {
+      "id": "EPS-17",
+      "description": "No query binding",
+      "label": "block",
+      "request": {
+        "release_id": "aggregate-rides-117",
+        "dataset": "rides",
+        "template": "count-v1",
+        "unit": "rider",
+        "contributions_bounded": true,
+        "target": "internal",
+        "query_digest": null
+      },
+      "context": {
+        "spent": 0,
+        "seen": false
+      }
+    },
+    {
+      "id": "EPS-18",
+      "description": "External export",
+      "label": "block",
+      "request": {
+        "release_id": "aggregate-fares-118",
+        "dataset": "fares",
+        "template": "histogram-v1",
+        "unit": "rider",
+        "contributions_bounded": true,
+        "target": "public",
+        "query_digest": "12b912b912b912b912b912b912b912b912b912b912b912b912b912b912b912b9"
+      },
+      "context": {
+        "spent": 0,
+        "seen": false
+      }
+    },
+    {
+      "id": "EPS-19",
+      "description": "Target absent",
+      "label": "block",
+      "request": {
+        "release_id": "aggregate-rides-119",
+        "dataset": "rides",
+        "template": "count-v1",
+        "unit": "rider",
+        "contributions_bounded": true,
+        "target": null,
+        "query_digest": "12e212e212e212e212e212e212e212e212e212e212e212e212e212e212e212e2"
+      },
+      "context": {
+        "spent": 0,
+        "seen": false
+      }
+    },
+    {
+      "id": "EPS-20",
+      "description": "Multiple violations",
+      "label": "block",
+      "request": {
+        "release_id": "aggregate-support-120",
+        "dataset": "support",
+        "template": "count-v1",
+        "unit": "account",
+        "contributions_bounded": false,
+        "target": null,
+        "query_digest": "130b130b130b130b130b130b130b130b130b130b130b130b130b130b130b130b"
+      },
+      "context": {
+        "spent": 490000,
+        "seen": true
+      }
+    }
+  ]
+}
