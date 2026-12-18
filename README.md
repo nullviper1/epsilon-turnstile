@@ -2,6 +2,38 @@
 
 A pre-release accountant for trusted analytics jobs. Two jobs querying overlapping rider records share one persistent budget. The service uses integer arithmetic and a single write transaction to prevent concurrent overspending. Read [NIST SP 800-226](https://csrc.nist.gov/pubs/sp/800/226/final) for the broader assumptions behind differential privacy. [YC's interest in locally deployed AI](https://www.ycombinator.com/rfs) informed the deployment choice.
 
+## One unit over budget
+
+This request exceeds the shared privacy budget by one micro-epsilon. The accountant rejects the full request.
+
+```text
+EPS-8 Over by one
+verdict deny risk 30
+R5 Cost 100000, available 99999 micro-epsilon
+```
+
+<details>
+<summary>Reproduce this example</summary>
+
+Run from the repository root with the development dependencies installed. This example uses synthetic data.
+
+```bash
+python - <<'PY'
+from pathlib import Path
+from engine.models import BenchmarkDataset
+from engine.policy import PolicyEngine
+cases = BenchmarkDataset.model_validate_json(Path('fixtures/benchmark_data.json').read_bytes()).cases
+case = cases[7]
+print(case.id, case.description)
+decision = PolicyEngine().evaluate(case.request, case.context)
+print('verdict', decision.verdict, 'risk', decision.risk_score)
+for hit in decision.rule_hits:
+    print(hit.rule_id, hit.reason)
+PY
+```
+
+</details>
+
 This component accounts for declared pure differential privacy costs. It does not add noise, verify mechanism proofs, or certify a privacy guarantee. The sample limits are engineering examples.
 
 ## Architecture
